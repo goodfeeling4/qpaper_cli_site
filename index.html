@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>qpaper-cli — The Question Paper generator Plugin for Any AI Agent</title>
+  <title>qpaper-cli — The Question Paper Plugin for Any AI Agent</title>
   <style>
     :root {
       --bg: #090b0f;
@@ -53,7 +53,7 @@
     /* Top Bar */
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(9, 11, 15, 0.85);
+      background: rgba(9, 11, 15, 0.88);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -77,6 +77,7 @@
       font-size: 1rem;
       color: var(--ink);
       text-decoration: none;
+      cursor: pointer;
     }
 
     .brand-mark {
@@ -90,14 +91,38 @@
       place-items: center;
     }
 
-    .top-pill {
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(249, 115, 22, 0.35);
     }
 
     /* Hero */
@@ -195,6 +220,47 @@
     }
 
     /* Quick Terminal Card in Hero */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .install-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--terminal);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .install-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .install-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
     .terminal-card {
       background: var(--terminal);
       border: 1px solid var(--border-strong);
@@ -402,10 +468,6 @@
       overflow: hidden;
     }
 
-    .cmd-list {
-      divide-y: 1px solid var(--border);
-    }
-
     .cmd-row {
       display: flex;
       align-items: center;
@@ -460,6 +522,91 @@
       border-color: var(--accent);
     }
 
+    /* Docs View */
+    .docs-header {
+      padding: 40px 0 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .docs-header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 6px;
+    }
+
+    .docs-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .docs-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .docs-block h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .docs-block p, .docs-block li {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .docs-block ul, .docs-block ol {
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .docs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    .docs-table th, .docs-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .docs-table th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      background: var(--surface-elevated);
+    }
+
+    .docs-table td {
+      color: var(--muted);
+    }
+
+    .docs-pre {
+      background: var(--terminal);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      overflow-x: auto;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -474,6 +621,15 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
     }
 
     @media (max-width: 820px) {
@@ -495,7 +651,7 @@
   <!-- Top Bar -->
   <div class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#" class="brand">
+      <a class="brand" id="nav-home" href="#overview">
         <span class="brand-mark" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -505,11 +661,19 @@
         </span>
         <span>qpaper-cli</span>
       </a>
-      <span class="top-pill">Rust CLI · Zero HTML/CSS Engine</span>
+      <div class="nav-right">
+        <button id="btn-overview" class="nav-btn active" type="button">Overview</button>
+        <button id="btn-docs" class="nav-btn" type="button">Docs</button>
+        <a class="nav-btn" href="https://github.com/goodfeeling4/qpaper_cli_site.git" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <main class="wrap">
+  <!-- OVERVIEW VIEW -->
+  <main id="view-overview" class="wrap">
     <!-- Hero -->
     <section class="hero">
       <div class="hero-grid">
@@ -518,7 +682,7 @@
             <span class="eyebrow-dot"></span>
             <span>CLI PDF GENERATOR</span>
           </div>
-          <h1>The question paper generator plugin for any AI agent.</h1>
+          <h1>The question paper plugin for any AI agent.</h1>
           <p class="lead">
             Have any AI agent emit structured JSON &amp; Markdown—then compile print-ready, two-column question papers and solution PDFs locally in milliseconds.
           </p>
@@ -546,7 +710,16 @@
         </div>
 
         <!-- Terminal Preview -->
-        <div class="terminal-card">
+        <div class="hero-right">
+          <div class="install-bar">
+            <div class="install-left">
+              <span class="install-tag">AI Agent Prompt</span>
+              <span class="t-cmd">"Clone https://github.com/goodfeeling4/qpaper_cli_site.git, read readme.md, and use qpaper-cli to generate a question paper PDF and solution PDF."</span>
+            </div>
+            <button class="copy-btn" data-copy="Clone https://github.com/goodfeeling4/qpaper_cli_site.git, read readme.md, and use qpaper-cli to generate a question paper PDF and solution PDF." type="button">copy</button>
+          </div>
+
+          <div class="terminal-card">
           <div class="term-head">
             <div class="term-dots"><span></span><span></span><span></span></div>
             <span class="term-title">qpaper-cli — shell</span>
@@ -559,6 +732,7 @@
             <div><span class="t-dim"># 2. Generate solution key PDF</span></div>
             <div><span class="t-prompt">$</span> <span class="t-cmd">./qpaper-cli input.json solution.pdf <span class="t-flag">-s</span> solution.json</span></div>
             <div><span class="t-ok">✓</span> <span class="t-dim">Generated solution.pdf (MCQ ticks + Markdown)</span></div>
+          </div>
           </div>
         </div>
       </div>
@@ -689,14 +863,133 @@
         </div>
       </div>
     </section>
-
-    <footer>
-      <span>qpaper-cli · single-binary Rust PDF generator</span>
-      <span>built on printpdf</span>
-    </footer>
   </main>
 
+  <!-- DOCS VIEW -->
+  <main id="view-docs" class="wrap hidden">
+    <div class="docs-header">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>AGENT &amp; DEVELOPER DOCS</span>
+        </div>
+        <h1>How to use qpaper-cli</h1>
+        <p class="docs-sub">Fonts, JSON schemas, solution formats, and CLI flags for AI agents and developers.</p>
+      </div>
+      <a class="dl-btn dl-secondary" href="./readme.md" download="readme.md">
+        <span>Download readme.md</span>
+      </a>
+    </div>
+
+    <div class="docs-block">
+      <h3>1. Agent Workflow</h3>
+      <ol>
+        <li>Generate <code class="inline">input.json</code> with page geometry, headers, sections, and questions (<code class="inline">mcq</code>, <code class="inline">short</code>, <code class="inline">long</code>).</li>
+        <li>Compile the question paper: <code class="inline">./qpaper-cli input.json output.pdf</code> (or <code class="inline">.\qpaper-cliwin input.json output.pdf</code> on Windows).</li>
+        <li>Optionally scaffold a template with <code class="inline">--init-solution</code>, fill in <code class="inline">solution.json</code>, and render <code class="inline">-s solution.json</code>.</li>
+      </ol>
+    </div>
+
+    <div class="docs-block">
+      <h3>2. Supported Fonts (5 Built-in PDF Type1 Fonts)</h3>
+      <p>No external font files needed. All text uses PDF's built-in <code class="inline">WinAnsiEncoding</code> fonts with automatic Unicode symbol normalization:</p>
+      <table class="docs-table">
+        <thead>
+          <tr><th>Style</th><th>PDF Built-in Font</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Regular</td><td><code class="inline">Helvetica</code></td><td>Questions, body text, options, table cells</td></tr>
+          <tr><td>Bold</td><td><code class="inline">HelveticaBold</code></td><td>Section titles, bold headers, <code class="inline">**bold**</code>, <code class="inline">Q1.</code></td></tr>
+          <tr><td>Italic</td><td><code class="inline">HelveticaOblique</code></td><td>Section instructions, <code class="inline">*italic*</code></td></tr>
+          <tr><td>Bold Italic</td><td><code class="inline">HelveticaBoldOblique</code></td><td><code class="inline">***bold italic***</code></td></tr>
+          <tr><td>Monospace</td><td><code class="inline">Courier</code></td><td><code class="inline">`inline code`</code> and fenced <code class="inline">```</code> code blocks</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="docs-block">
+      <h3>3. Question Paper JSON Schema (<code class="inline">input.json</code>)</h3>
+      <pre class="docs-pre">{
+  "title": "Monthly Test - Science (Class VIII)",
+  "page": { "width_mm": 210, "height_mm": 297, "margin_mm": 12, "column_gap_mm": 8, "column_rule": true },
+  "style": { "font_size": 9.5, "section_size": 10.5, "line_height": 13.0, "question_gap_mm": 3.0, "section_gap_mm": 4.0, "image_max_height_mm": 32.0 },
+  "headers": [
+    { "text": "GREENWOOD PUBLIC SCHOOL", "font_size": 15, "bold": true, "align": "center", "gap_mm": 1.5 },
+    { "text": "Subject: Science | Class: VIII", "font_size": 9.5, "align": "left", "gap_mm": 0.0 },
+    { "text": "Time: 1 Hour | Max Marks: 30", "font_size": 9.5, "bold": true, "align": "right", "same_line": true, "gap_mm": 2.0 }
+  ],
+  "header_rule": { "show": true, "thickness_pt": 0.8, "gap_mm": 4.0 },
+  "sections": [
+    {
+      "title": "Section A: Multiple Choice Questions",
+      "instructions": "Choose the correct option.",
+      "questions": [
+        { "type": "mcq", "text": "Which planet is known as the Red Planet?", "options": ["Venus", "Mars", "Jupiter", "Saturn"] },
+        { "type": "short", "text": "Identify the diagram.", "image": "sample.png", "image_height_mm": 24 }
+      ]
+    }
+  ]
+}</pre>
+      <table class="docs-table">
+        <thead>
+          <tr><th>Section</th><th>Fields &amp; Defaults</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="inline">page</code></td><td><code class="inline">width_mm</code> (210), <code class="inline">height_mm</code> (297), <code class="inline">margin_mm</code> (14), <code class="inline">column_gap_mm</code> (8), <code class="inline">column_rule</code> (true)</td></tr>
+          <tr><td><code class="inline">style</code></td><td><code class="inline">font_size</code> (9.5), <code class="inline">section_size</code> (11.0), <code class="inline">line_height</code> (13.0), <code class="inline">question_gap_mm</code> (3.0), <code class="inline">section_gap_mm</code> (4.0), <code class="inline">image_max_height_mm</code> (35.0)</td></tr>
+          <tr><td><code class="inline">headers[]</code></td><td><code class="inline">text</code>, <code class="inline">font_size</code> (12), <code class="inline">bold</code> (false), <code class="inline">align</code> (<code class="inline">left</code>/<code class="inline">center</code>/<code class="inline">right</code>), <code class="inline">x_mm</code>, <code class="inline">y_mm</code>, <code class="inline">same_line</code>, <code class="inline">gap_mm</code> (2.0), <code class="inline">color</code> (<code class="inline">[r, g, b]</code>)</td></tr>
+          <tr><td><code class="inline">header_rule</code></td><td><code class="inline">show</code> (true), <code class="inline">thickness_pt</code> (0.8), <code class="inline">gap_mm</code> (4.0)</td></tr>
+          <tr><td><code class="inline">questions[]</code></td><td><code class="inline">type</code> (<code class="inline">mcq</code>, <code class="inline">short</code>, <code class="inline">long</code>), <code class="inline">text</code>, <code class="inline">options</code> (for <code class="inline">mcq</code>), <code class="inline">image</code> (PNG/JPEG path), <code class="inline">image_height_mm</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="docs-block">
+      <h3>4. Solution Key Structure (<code class="inline">solution.json</code>) &amp; Markdown</h3>
+      <p>Keyed by <code class="inline">"Q1"</code>, <code class="inline">"q1"</code>, or <code class="inline">"1"</code>. MCQ answers accept <code class="inline">"b"</code>, <code class="inline">"(b)"</code>, <code class="inline">"B"</code>, <code class="inline">"2"</code>, exact option text, or multi-select <code class="inline">"a, c"</code>. Subjective answers support full Markdown, bordered tables, green-bar blockquotes (<code class="inline">&gt;</code>), code blocks, subscripts/superscripts (<code class="inline">H_2O</code>, <code class="inline">x^2</code>), and LaTeX math (<code class="inline">$...$</code>, <code class="inline">$$...$$</code>).</p>
+      <pre class="docs-pre">{
+  "title": "Solutions: Monthly Test - Science (Class VIII)",
+  "solutions": {
+    "Q1": { "answer": "b" },
+    "Q6": { "markdown": "**Friction** opposes relative motion.\n\n- **Lubrication:** Reduces surface contact." },
+    "Q8": { "markdown": "| Feature | Renewable | Non-Renewable |\n| --- | --- | --- |\n| **Example** | Solar | Coal |" }
+  }
+}</pre>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <span>qpaper-cli · single-binary Rust PDF generator</span>
+    <span>
+      <a href="./readme.md" download="readme.md">readme.md</a> ·
+      <a href="https://github.com/goodfeeling4/qpaper_cli_site.git" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+
   <script>
+    // Topbar view switching (Overview <-> Docs)
+    const viewOverview = document.getElementById('view-overview');
+    const viewDocs = document.getElementById('view-docs');
+    const btnOverview = document.getElementById('btn-overview');
+    const btnDocs = document.getElementById('btn-docs');
+    const navHome = document.getElementById('nav-home');
+
+    function setView(mode) {
+      const isDocs = mode === 'docs';
+      viewOverview.classList.toggle('hidden', isDocs);
+      viewDocs.classList.toggle('hidden', !isDocs);
+      btnOverview.classList.toggle('active', !isDocs);
+      btnDocs.classList.toggle('active', isDocs);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    btnOverview.addEventListener('click', () => setView('overview'));
+    btnDocs.addEventListener('click', () => setView('docs'));
+    navHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      setView('overview');
+    });
+
     // Switch between actual PDFs
     const pdfTabs = document.querySelectorAll('.viewer-bar .tab-btn');
     const pdfFrame = document.getElementById('pdf-frame');
