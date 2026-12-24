@@ -1,0 +1,31 @@
+{
+  "title": "Solutions: Monthly Test - Science (Class VIII)",
+  "solutions": {
+    "Q1": { "answer": "b" },
+    "Q2": { "answer": "a" },
+    "Q3": { "answer": "c" },
+    "Q4": { "answer": "c" },
+    "Q5": { "answer": "d" },
+    "Q6": {
+      "markdown": "**Friction** is the contact force that opposes the relative motion (or tendency of motion) between two surfaces in contact.\n\nTwo ways to reduce friction in machines:\n- **Lubrication:** Applying oil or grease forms a thin layer between moving parts so surfaces do not rub directly.\n- **Ball bearings:** Replacing sliding friction with *rolling friction* significantly lowers resistance."
+    },
+    "Q7": {
+      "markdown": "Stars are very far away and act as **point sources** of light. As starlight enters Earth's atmosphere, continuous variations in air density cause *atmospheric refraction*, making the star's apparent position and brightness fluctuate (twinkle).\n\nPlanets are much closer and act as **extended sources** (collections of many point sources), so the random variations average out to zero and they appear steady."
+    },
+    "Q8": {
+      "markdown": "| Feature | Renewable Energy | Non-Renewable Energy |\n| --- | --- | --- |\n| **Availability** | Replenished naturally in a short time | Limited reserves; takes millions of years to form |\n| **Environment** | Clean; minimal pollution | Causes air pollution and greenhouse gases |\n| **Example** | Solar energy, Wind | Coal, Petroleum |"
+    },
+    "Q9": {
+      "markdown": "**Electroplating** is the process of depositing a thin layer of a desired metal onto another metal object using an electric current (electrolysis).\n\n- **Application:** Coating iron/steel parts (such as bicycle handlebars, car bumpers, and bathroom taps) with **chromium** to prevent rusting and give a shiny finish."
+    },
+    "Q10": {
+      "markdown": "The human eye is roughly spherical (diameter $\\approx 2.3\\text{ cm}$) and focuses light onto a light-sensitive screen to form an inverted real image, which the brain interprets upright.\n\n### Key Parts and Functions\n1. **Cornea:** The transparent, curved front bulge of the eye. It allows light to enter and performs most of the initial **refraction** (bending) of light rays.\n2. **Iris:** The coloured muscular diaphragm behind the cornea. It controls the size of the **pupil**, regulating the amount of light entering the eye.\n3. **Retina:** The innermost light-sensitive layer containing **rods** (dim light) and **cones** (colour vision). It converts light into electrical nerve signals sent to the brain via the optic nerve."
+    },
+    "Q11": {
+      "markdown": "The **nitrogen cycle** is the continuous circulation of nitrogen between the atmosphere, soil, and living organisms:\n\n1. **Nitrogen Fixation:** Atmospheric nitrogen ($N_2$) is converted into usable compounds like ammonia ($NH_3$) and nitrates ($NO_3^-$) by *Rhizobium* bacteria, blue-green algae, or lightning.\n2. **Assimilation:** Plants absorb nitrates from the soil to synthesize proteins and nucleic acids, which pass to animals through food chains.\n3. **Ammonification & Nitrification:** Decomposers convert dead organic matter back into ammonium ($NH_4^+$) and soil bacteria convert it into nitrites ($NO_2^-$) and nitrates ($NO_3^-$).\n4. **Denitrification:** Denitrifying bacteria convert nitrates back into atmospheric $N_2$ gas.\n\n> **Why Nitrogen Fixation is Essential:** Plants cannot directly absorb inert atmospheric $N_2$ gas (triple-bonded). Fixation turns $N_2$ into soluble nitrates needed to build amino acids, proteins, and chlorophyll."
+    },
+    "Q12": {
+      "markdown": "### Laws of Reflection\n1. The **angle of incidence** ($\\theta_i$) is always equal to the **angle of reflection** ($\\theta_r$): $\\theta_i = \\theta_r$.\n2. The incident ray, the reflected ray, and the normal at the point of incidence all lie in the **same plane**.\n\n### Regular vs. Diffused Reflection\n- **Regular Reflection:** Occurs on smooth, polished surfaces (e.g., plane mirror). Parallel incident rays reflect as parallel rays, forming a clear image.\n- **Diffused Reflection:** Occurs on rough, irregular surfaces (e.g., paper, wall). Parallel incident rays scatter in different directions, allowing us to see non-luminous objects from any angle without forming a mirror image."
+    }
+  }
+}

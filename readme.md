@@ -171,3 +171,15 @@ Solutions are keyed by question number (`"Q1"`, `"q1"`, or `"1"`):
 - **Horizontal rules:** `---`
 - **Subscripts & Superscripts:** `H_2O`, `NO_3^-`, `x^2`, `10^{-3}`
 - **LaTeX Math:** Inline `$...$` and display `$$...$$` with common LaTeX commands (`\theta`, `\Delta`, `\pi`, `\times`, `\div`, `\pm`, `\leq`, `\geq`, `\neq`, `\approx`, `\rightarrow`, `\rightleftharpoons`, `\frac{a}{b}`, `\text{...}`, etc.)
+
+---
+
+## 7. Included Sample Files
+
+The following sample files are included in this directory as a working reference:
+
+- [`input.json`](./input.json) — Complete Class VIII Science question paper definition (MCQs, Short Answer, Long Answer, headers, and page styling).
+- [`solution.json`](./solution.json) — Matching solution key with MCQ answers, Markdown explanations, tables, blockquotes, and LaTeX math.
+- [`output.pdf`](./output.pdf) — Question paper PDF generated from `input.json`.
+- [`solution.pdf`](./solution.pdf) — Solution key PDF generated from `input.json` + `solution.json`.
+

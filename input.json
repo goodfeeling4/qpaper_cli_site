@@ -1,0 +1,102 @@
+{
+  "title": "Monthly Test - Science (Class VIII)",
+  "page": {
+    "width_mm": 210,
+    "height_mm": 297,
+    "margin_mm": 12,
+    "column_gap_mm": 8,
+    "column_rule": true
+  },
+  "style": {
+    "font_size": 9.5,
+    "section_size": 10.5,
+    "line_height": 13.0,
+    "question_gap_mm": 3.0,
+    "section_gap_mm": 4.0,
+    "image_max_height_mm": 32.0
+  },
+  "headers": [
+    { "text": "GREENWOOD PUBLIC SCHOOL", "font_size": 15, "bold": true, "align": "center", "gap_mm": 1.5 },
+    { "text": "MONTHLY TEST - DECEMBER 2026", "font_size": 11, "bold": true, "align": "center", "gap_mm": 3.0 },
+    { "text": "Subject: Science  |  Class: VIII", "font_size": 9.5, "bold": false, "align": "left", "gap_mm": 0.0 },
+    { "text": "Time: 1 Hour  |  Max Marks: 30", "font_size": 9.5, "bold": true, "align": "right", "same_line": true, "gap_mm": 2.0 }
+  ],
+  "header_rule": { "show": true, "thickness_pt": 0.8, "gap_mm": 4.0 },
+  "sections": [
+    {
+      "title": "Section A: Multiple Choice Questions",
+      "instructions": "Choose the correct option. Each question carries 1 mark.",
+      "questions": [
+        {
+          "type": "mcq",
+          "text": "Which planet is known as the Red Planet in our solar system?",
+          "options": ["Venus", "Mars", "Jupiter", "Saturn"]
+        },
+        {
+          "type": "mcq",
+          "text": "Observe the diagram below and identify the process shown:",
+          "image": "sample.png",
+          "image_height_mm": 24,
+          "options": ["Evaporation", "Condensation", "Precipitation", "Transpiration"]
+        },
+        {
+          "type": "mcq",
+          "text": "What is the SI unit of electric current?",
+          "options": ["Volt", "Ohm", "Ampere", "Watt"]
+        },
+        {
+          "type": "mcq",
+          "text": "Which gas is most abundant in Earth's atmosphere?",
+          "options": ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"]
+        },
+        {
+          "type": "mcq",
+          "text": "Sound cannot travel through which of the following mediums?",
+          "options": ["Solid", "Liquid", "Gas", "Vacuum"]
+        }
+      ]
+    },
+    {
+      "title": "Section B: Short Answer Questions",
+      "instructions": "Answer in 2-3 sentences. Each question carries 3 marks.",
+      "questions": [
+        {
+          "type": "short",
+          "text": "Define friction and list two ways to reduce friction between moving parts of a machine."
+        },
+        {
+          "type": "short",
+          "text": "Why do stars appear to twinkle at night whereas planets do not?"
+        },
+        {
+          "type": "short",
+          "text": "Differentiate between renewable and non-renewable sources of energy with one example each."
+        },
+        {
+          "type": "short",
+          "text": "What is electroplating? Mention one practical application in daily life."
+        }
+      ]
+    },
+    {
+      "title": "Section C: Long Answer Questions",
+      "instructions": "Answer in detail. Each question carries 5 marks.",
+      "questions": [
+        {
+          "type": "long",
+          "text": "Explain the structure of a human eye with a neat diagram and state the functions of the cornea, iris, and retina.",
+          "image": "sample.png",
+          "image_height_mm": 28
+        },
+        {
+          "type": "long",
+          "text": "Describe the nitrogen cycle in nature and explain why nitrogen fixation is essential for plants."
+        },
+        {
+          "type": "long",
+          "text": "State the laws of reflection of light and explain the difference between regular and diffused reflection."
+        }
+      ]
+    }
+  ]
+}

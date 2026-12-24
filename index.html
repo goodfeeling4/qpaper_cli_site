@@ -333,13 +333,40 @@
       color: var(--muted);
     }
 
-    /* PDF Workbench */
+    /* PDF + JSON Split Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
     .viewer-shell {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .json-pre-wrap {
+      width: 100%;
+      height: 700px;
+      overflow: auto;
+      background: var(--terminal);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .json-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .viewer-bar {
@@ -634,10 +661,12 @@
 
     @media (max-width: 820px) {
       .hero-grid,
-      .cap-grid {
+      .cap-grid,
+      .workbench-grid {
         grid-template-columns: 1fr;
       }
-      .pdf-frame-wrap {
+      .pdf-frame-wrap,
+      .json-pre-wrap {
         height: 520px;
       }
       .cmd-label {
@@ -738,21 +767,39 @@
       </div>
     </section>
 
-    <!-- Actual Scrollable PDF Output -->
+    <!-- Actual Scrollable PDF Output + JSON Source -->
     <section class="section">
       <div class="section-bar">
-        <h2>Generated PDF Output</h2>
+        <h2>Generated PDF Output &amp; Source JSON</h2>
       </div>
-      <div class="viewer-shell">
-        <div class="viewer-bar">
-          <div class="tabs" role="tablist">
-            <button class="tab-btn active" data-pdf="./output.pdf" type="button" role="tab" aria-selected="true">output.pdf</button>
-            <button class="tab-btn" data-pdf="./solution.pdf" type="button" role="tab" aria-selected="false">solution.pdf</button>
+      <div class="workbench-grid">
+        <!-- Left: Scrollable PDF -->
+        <div class="viewer-shell">
+          <div class="viewer-bar">
+            <div class="tabs" role="tablist">
+              <button class="tab-btn pdf-tab active" data-pdf="./output.pdf" type="button" role="tab" aria-selected="true">output.pdf</button>
+              <button class="tab-btn pdf-tab" data-pdf="./solution.pdf" type="button" role="tab" aria-selected="false">solution.pdf</button>
+            </div>
+            <a id="pdf-open-link" class="open-link" href="./output.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
           </div>
-          <a id="pdf-open-link" class="open-link" href="./output.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+          <div class="pdf-frame-wrap">
+            <iframe id="pdf-frame" class="pdf-frame" src="./output.pdf#toolbar=1&navpanes=0&scrollbar=1" title="Generated PDF Preview"></iframe>
+          </div>
         </div>
-        <div class="pdf-frame-wrap">
-          <iframe id="pdf-frame" class="pdf-frame" src="./output.pdf#toolbar=1&navpanes=0&scrollbar=1" title="Generated PDF Preview"></iframe>
+
+        <!-- Right: Source JSON + Download -->
+        <div class="viewer-shell">
+          <div class="viewer-bar">
+            <div class="tabs" role="tablist">
+              <button class="tab-btn json-tab active" data-json="input.json" type="button" role="tab" aria-selected="true">input.json</button>
+              <button class="tab-btn json-tab" data-json="solution.json" type="button" role="tab" aria-selected="false">solution.json</button>
+            </div>
+            <div class="json-actions">
+              <a id="json-dl-link" class="open-link" href="./input.json" download="input.json">Download ↓</a>
+              <button id="json-copy-btn" class="copy-btn" type="button">copy</button>
+            </div>
+          </div>
+          <pre id="json-viewer" class="json-pre-wrap">Loading input.json...</pre>
         </div>
       </div>
     </section>
@@ -991,7 +1038,7 @@
     });
 
     // Switch between actual PDFs
-    const pdfTabs = document.querySelectorAll('.viewer-bar .tab-btn');
+    const pdfTabs = document.querySelectorAll('.pdf-tab');
     const pdfFrame = document.getElementById('pdf-frame');
     const pdfOpenLink = document.getElementById('pdf-open-link');
 
@@ -1009,6 +1056,55 @@
         pdfOpenLink.href = pdfPath;
       });
     });
+
+    // Switch between input.json and solution.json
+    const jsonTabs = document.querySelectorAll('.json-tab');
+    const jsonViewer = document.getElementById('json-viewer');
+    const jsonDlLink = document.getElementById('json-dl-link');
+    const jsonCopyBtn = document.getElementById('json-copy-btn');
+    const jsonCache = {};
+
+    async function loadJsonFile(filename) {
+      jsonDlLink.href = './' + filename;
+      jsonDlLink.setAttribute('download', filename);
+
+      if (jsonCache[filename]) {
+        jsonViewer.textContent = jsonCache[filename];
+        return;
+      }
+      try {
+        const res = await fetch('./' + filename);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        jsonCache[filename] = text;
+        jsonViewer.textContent = text;
+      } catch {
+        jsonViewer.textContent = 'Could not load ./' + filename + ' directly in this browser context. Use "Download ↓" above to open the file.';
+      }
+    }
+
+    jsonTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        jsonTabs.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        loadJsonFile(btn.getAttribute('data-json'));
+      });
+    });
+
+    jsonCopyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(jsonViewer.textContent);
+        const orig = jsonCopyBtn.textContent;
+        jsonCopyBtn.textContent = 'copied';
+        setTimeout(() => { jsonCopyBtn.textContent = orig; }, 1200);
+      } catch {}
+    });
+
+    loadJsonFile('input.json');
 
     // Switch between Linux and Windows commands
     const osTabs = document.querySelectorAll('.os-btn');
