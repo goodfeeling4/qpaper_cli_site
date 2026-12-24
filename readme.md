@@ -4,6 +4,27 @@
 
 ---
 
+## Browser PDF Editor
+
+The page includes a JSON editor that runs the same qpaper-cli Rust renderer in the
+browser using WebAssembly. Edit the JSON directly and select **Run qpaper-cli** to
+create the question paper and (when `solution.json` is populated) solution key,
+then preview or download either PDF. The included `sample.png` is loaded for the
+starter paper. Reference other diagrams by a site-relative path in `image`, or
+embed PNG/JPEG bytes as a base64 data URL directly in that JSON field.
+
+The WASM module is generated from the Rust source in the parent directory:
+
+```sh
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+./build-wasm.sh
+```
+
+The script writes `pdfhtml/wasm/qpaper_cli.js` and its `.wasm` companion. Deploy
+the `wasm/` directory with the static site and serve the site over HTTP.
+
+---
+
 ## 1. Agent Workflow
 
 Any AI agent can generate exam papers and answer keys in 3 steps:

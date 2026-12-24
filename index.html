@@ -363,10 +363,63 @@
       color: var(--ink);
     }
 
+    textarea.json-pre-wrap {
+      display: block;
+      border: 0;
+      border-radius: 0;
+      resize: vertical;
+    }
+
+    textarea.json-pre-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
     .json-actions {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      margin-bottom: 14px;
+    }
+
+    .editor-toolbar .copy-btn {
+      padding: 8px 12px;
+    }
+
+    .editor-help,
+    .editor-status {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .editor-status {
+      flex: 1 1 100%;
+      min-height: 1.25em;
+      font-family: var(--font-mono);
+    }
+
+    .editor-status[data-state="error"] {
+      color: #fca5a5;
+    }
+
+    .editor-status[data-state="ready"] {
+      color: var(--green);
+    }
+
+    .editor-toolbar button:disabled {
+      cursor: wait;
+      opacity: 0.55;
     }
 
     .viewer-bar {
@@ -770,17 +823,23 @@
     <!-- Actual Scrollable PDF Output + JSON Source -->
     <section class="section">
       <div class="section-bar">
-        <h2>Generated PDF Output &amp; Source JSON</h2>
+        <h2>Live qpaper-cli WASM editor</h2>
+      </div>
+      <div class="editor-toolbar">
+        <button id="generate-pdf" class="copy-btn" type="button" disabled>Run qpaper-cli</button>
+        <p class="editor-help">Edit JSON directly. Images load from a site-relative path or a PNG/JPEG data URL in the question's <code class="inline">image</code> field; <code class="inline">sample.png</code> is included.</p>
+        <p id="editor-status" class="editor-status" role="status" aria-live="polite">Loading qpaper-cli WASM and sample JSON…</p>
       </div>
       <div class="workbench-grid">
         <!-- Left: Scrollable PDF -->
         <div class="viewer-shell">
           <div class="viewer-bar">
             <div class="tabs" role="tablist">
-              <button class="tab-btn pdf-tab active" data-pdf="./output.pdf" type="button" role="tab" aria-selected="true">output.pdf</button>
-              <button class="tab-btn pdf-tab" data-pdf="./solution.pdf" type="button" role="tab" aria-selected="false">solution.pdf</button>
+              <button class="tab-btn pdf-tab active" data-output="paper" data-fallback="./output.pdf" type="button" role="tab" aria-selected="true">Question paper</button>
+              <button class="tab-btn pdf-tab" data-output="solution" data-fallback="./solution.pdf" type="button" role="tab" aria-selected="false">Solution key</button>
             </div>
             <a id="pdf-open-link" class="open-link" href="./output.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+            <a id="pdf-download-link" class="open-link" href="./output.pdf" download="output.pdf">Download ↓</a>
           </div>
           <div class="pdf-frame-wrap">
             <iframe id="pdf-frame" class="pdf-frame" src="./output.pdf#toolbar=1&navpanes=0&scrollbar=1" title="Generated PDF Preview"></iframe>
@@ -799,7 +858,7 @@
               <button id="json-copy-btn" class="copy-btn" type="button">copy</button>
             </div>
           </div>
-          <pre id="json-viewer" class="json-pre-wrap">Loading input.json...</pre>
+          <textarea id="json-viewer" class="json-pre-wrap" aria-label="Question paper JSON" spellcheck="false" wrap="off"></textarea>
         </div>
       </div>
     </section>
@@ -1037,74 +1096,183 @@
       setView('overview');
     });
 
-    // Switch between actual PDFs
+    // Switch between generated PDFs
     const pdfTabs = document.querySelectorAll('.pdf-tab');
     const pdfFrame = document.getElementById('pdf-frame');
     const pdfOpenLink = document.getElementById('pdf-open-link');
+    const pdfDownloadLink = document.getElementById('pdf-download-link');
+    const pdfUrls = {};
+    let activePdf = 'paper';
 
-    pdfTabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        pdfTabs.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-
-        const pdfPath = btn.getAttribute('data-pdf');
-        pdfFrame.src = pdfPath + '#toolbar=1&navpanes=0&scrollbar=1';
-        pdfOpenLink.href = pdfPath;
-      });
-    });
-
-    // Switch between input.json and solution.json
     const jsonTabs = document.querySelectorAll('.json-tab');
     const jsonViewer = document.getElementById('json-viewer');
     const jsonDlLink = document.getElementById('json-dl-link');
     const jsonCopyBtn = document.getElementById('json-copy-btn');
-    const jsonCache = {};
+    const generateButton = document.getElementById('generate-pdf');
+    const editorStatus = document.getElementById('editor-status');
+    const jsonCache = Object.create(null);
+    let activeJson = 'input.json';
+    let generator = null;
+    let jsonDownloadUrl = null;
+
+    function setEditorStatus(message, state = '') {
+      editorStatus.textContent = message;
+      editorStatus.dataset.state = state;
+    }
+
+    function describeError(error) {
+      if (error && typeof error.message === 'string') return error.message;
+      return String(error);
+    }
+
+    function refreshPdfView() {
+      const activeTab = [...pdfTabs].find((tab) => tab.dataset.output === activePdf);
+      if (!activeTab) return;
+      const path = pdfUrls[activePdf] || activeTab.dataset.fallback;
+      const source = pdfUrls[activePdf] ? path : path + '#toolbar=1&navpanes=0&scrollbar=1';
+      pdfFrame.src = source;
+      pdfOpenLink.href = path;
+      pdfDownloadLink.href = path;
+      pdfDownloadLink.download = activePdf === 'paper' ? 'output.pdf' : 'solution.pdf';
+    }
+
+    pdfTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.hidden) return;
+        pdfTabs.forEach((tab) => {
+          tab.classList.remove('active');
+          tab.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activePdf = btn.dataset.output;
+        refreshPdfView();
+      });
+    });
+
+    function updateJsonDownload() {
+      if (jsonDownloadUrl) URL.revokeObjectURL(jsonDownloadUrl);
+      jsonDownloadUrl = URL.createObjectURL(new Blob([jsonViewer.value], { type: 'application/json' }));
+      jsonDlLink.href = jsonDownloadUrl;
+      jsonDlLink.download = activeJson;
+    }
+
+    function saveActiveJson() {
+      jsonCache[activeJson] = jsonViewer.value;
+      updateJsonDownload();
+    }
 
     async function loadJsonFile(filename) {
-      jsonDlLink.href = './' + filename;
-      jsonDlLink.setAttribute('download', filename);
-
-      if (jsonCache[filename]) {
-        jsonViewer.textContent = jsonCache[filename];
-        return;
+      if (jsonCache[filename] === undefined) {
+        const response = await fetch('./' + filename);
+        if (!response.ok) throw new Error(`Could not load ${filename} (HTTP ${response.status})`);
+        jsonCache[filename] = await response.text();
       }
-      try {
-        const res = await fetch('./' + filename);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        jsonCache[filename] = text;
-        jsonViewer.textContent = text;
-      } catch {
-        jsonViewer.textContent = 'Could not load ./' + filename + ' directly in this browser context. Use "Download ↓" above to open the file.';
-      }
+      activeJson = filename;
+      jsonViewer.value = jsonCache[filename];
+      jsonViewer.setAttribute('aria-label', `${filename} editor`);
+      updateJsonDownload();
     }
 
     jsonTabs.forEach((btn) => {
       btn.addEventListener('click', () => {
+        saveActiveJson();
         jsonTabs.forEach((b) => {
           b.classList.remove('active');
           b.setAttribute('aria-selected', 'false');
         });
         btn.classList.add('active');
         btn.setAttribute('aria-selected', 'true');
-        loadJsonFile(btn.getAttribute('data-json'));
+        loadJsonFile(btn.dataset.json).catch((error) => setEditorStatus(error.message, 'error'));
       });
     });
 
+    jsonViewer.addEventListener('input', saveActiveJson);
+
     jsonCopyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(jsonViewer.textContent);
+        await navigator.clipboard.writeText(jsonViewer.value);
         const orig = jsonCopyBtn.textContent;
         jsonCopyBtn.textContent = 'copied';
         setTimeout(() => { jsonCopyBtn.textContent = orig; }, 1200);
-      } catch {}
+      } catch (error) {
+        setEditorStatus(`Could not copy JSON: ${describeError(error)}`, 'error');
+      }
     });
 
-    loadJsonFile('input.json');
+    function setGeneratorAvailability() {
+      generateButton.disabled = generator === null || jsonCache['input.json'] === undefined;
+    }
+
+    generateButton.addEventListener('click', async () => {
+      saveActiveJson();
+      generateButton.disabled = true;
+      setEditorStatus('Compiling question and solution PDFs with qpaper-cli WASM…');
+      try {
+        const inputJson = jsonCache['input.json'];
+        const paper = JSON.parse(inputJson);
+        const solutionText = (jsonCache['solution.json'] || '').trim();
+        const imageData = new Map();
+        const imageReferences = [...new Set((paper.sections || [])
+          .flatMap((section) => section.questions || [])
+          .map((question) => question.image)
+          .filter((name) => typeof name === 'string' && name.length))];
+        for (const name of imageReferences) {
+          const dataUrl = /^data:image\/(?:png|jpeg);base64,/i.test(name);
+          if (!dataUrl && (name.startsWith('/') || name.split(/[\\/]/).includes('..'))) continue;
+          const imageUrl = dataUrl ? name : new URL(name, window.location.href);
+          if (!dataUrl && imageUrl.origin !== window.location.origin) continue;
+          const response = await fetch(imageUrl);
+          if (response.ok) imageData.set(name, new Uint8Array(await response.arrayBuffer()));
+        }
+        const images = [...imageData].map(([name, bytes]) => ({ name, bytes }));
+        const paperBytes = generator.generate_pdf(inputJson, undefined, images);
+        const solutionBytes = solutionText
+          ? generator.generate_pdf(inputJson, solutionText, images)
+          : null;
+        const nextUrls = {
+          paper: URL.createObjectURL(new Blob([paperBytes], { type: 'application/pdf' })),
+        };
+        if (solutionBytes) {
+          nextUrls.solution = URL.createObjectURL(new Blob([solutionBytes], { type: 'application/pdf' }));
+        }
+        Object.values(pdfUrls).forEach(URL.revokeObjectURL);
+        Object.keys(pdfUrls).forEach((key) => delete pdfUrls[key]);
+        Object.assign(pdfUrls, nextUrls);
+        const solutionTab = [...pdfTabs].find((tab) => tab.dataset.output === 'solution');
+        solutionTab.hidden = !nextUrls.solution;
+        activePdf = 'paper';
+        pdfTabs.forEach((tab) => {
+          const selected = tab.dataset.output === activePdf;
+          tab.classList.toggle('active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+        });
+        refreshPdfView();
+        setEditorStatus(nextUrls.solution ? 'Question paper and solution PDFs generated.' : 'Question paper PDF generated. Add solution JSON to also generate a solution key.', 'ready');
+      } catch (error) {
+        setEditorStatus(`PDF generation failed: ${describeError(error)}`, 'error');
+      } finally {
+        setGeneratorAvailability();
+      }
+    });
+
+    async function initializeEditor() {
+      const jsonLoad = Promise.all([loadJsonFile('input.json'), loadJsonFile('solution.json')]);
+      try {
+        await jsonLoad;
+        await loadJsonFile('input.json');
+        const module = await import('./wasm/qpaper_cli.js');
+        await module.default();
+        generator = module;
+        setEditorStatus('Ready. Edit the JSON directly, then run qpaper-cli to refresh the PDF previews.');
+      } catch (error) {
+        setEditorStatus(`Editor setup failed: ${describeError(error)}. Serve this folder over HTTP and build the WASM module.`, 'error');
+      } finally {
+        setGeneratorAvailability();
+      }
+    }
+
+    initializeEditor();
 
     // Switch between Linux and Windows commands
     const osTabs = document.querySelectorAll('.os-btn');
