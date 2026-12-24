@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>json2pdf — The Question Paper generator Plugin for Any AI Agent</title>
+  <title>qpaper-cli — The Question Paper generator Plugin for Any AI Agent</title>
   <style>
     :root {
       --bg: #090b0f;
@@ -503,7 +503,7 @@
             <polyline points="9 15 11 17 15 13"/>
           </svg>
         </span>
-        <span>json2pdf</span>
+        <span>qpaper-cli</span>
       </a>
       <span class="top-pill">Rust CLI · Zero HTML/CSS Engine</span>
     </div>
@@ -523,24 +523,24 @@
             Have any AI agent emit structured JSON &amp; Markdown—then compile print-ready, two-column question papers and solution PDFs locally in milliseconds.
           </p>
           <div class="downloads">
-            <a class="dl-btn dl-primary" href="./json2pdf" download="json2pdf">
+            <a class="dl-btn dl-primary" href="./qpaper-cli" download="qpaper-cli">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               <span>Download Linux</span>
-              <span class="dl-meta">json2pdf</span>
+              <span class="dl-meta">qpaper-cli</span>
             </a>
 
-            <a class="dl-btn dl-secondary" href="./json2pdfwin" download="json2pdfwin">
+            <a class="dl-btn dl-secondary" href="./qpaper-cliwin" download="qpaper-cliwin">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               <span>Download Windows</span>
-              <span class="dl-meta">json2pdfwin</span>
+              <span class="dl-meta">qpaper-cliwin</span>
             </a>
           </div>
         </div>
@@ -549,15 +549,15 @@
         <div class="terminal-card">
           <div class="term-head">
             <div class="term-dots"><span></span><span></span><span></span></div>
-            <span class="term-title">json2pdf — shell</span>
+            <span class="term-title">qpaper-cli — shell</span>
           </div>
           <div class="term-body">
             <div><span class="t-dim"># 1. Generate question paper</span></div>
-            <div><span class="t-prompt">$</span> <span class="t-cmd">./json2pdf input.json output.pdf</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">./qpaper-cli input.json output.pdf</span></div>
             <div><span class="t-ok">✓</span> <span class="t-dim">Generated output.pdf (2-column A4)</span></div>
             <br />
             <div><span class="t-dim"># 2. Generate solution key PDF</span></div>
-            <div><span class="t-prompt">$</span> <span class="t-cmd">./json2pdf input.json solution.pdf <span class="t-flag">-s</span> solution.json</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">./qpaper-cli input.json solution.pdf <span class="t-flag">-s</span> solution.json</span></div>
             <div><span class="t-ok">✓</span> <span class="t-dim">Generated solution.pdf (MCQ ticks + Markdown)</span></div>
           </div>
         </div>
@@ -636,30 +636,30 @@
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Make executable</span>
-              <code class="cmd-code"><span class="t-prompt">$</span> chmod +x json2pdf</code>
+              <code class="cmd-code"><span class="t-prompt">$</span> chmod +x qpaper-cli</code>
             </div>
-            <button class="copy-btn" data-copy="chmod +x json2pdf" type="button">copy</button>
+            <button class="copy-btn" data-copy="chmod +x qpaper-cli" type="button">copy</button>
           </div>
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Question paper</span>
-              <code class="cmd-code"><span class="t-prompt">$</span> ./json2pdf input.json output.pdf</code>
+              <code class="cmd-code"><span class="t-prompt">$</span> ./qpaper-cli input.json output.pdf</code>
             </div>
-            <button class="copy-btn" data-copy="./json2pdf input.json output.pdf" type="button">copy</button>
+            <button class="copy-btn" data-copy="./qpaper-cli input.json output.pdf" type="button">copy</button>
           </div>
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Blank template</span>
-              <code class="cmd-code"><span class="t-prompt">$</span> ./json2pdf <span class="t-flag">--init-solution</span> input.json solution.json</code>
+              <code class="cmd-code"><span class="t-prompt">$</span> ./qpaper-cli <span class="t-flag">--init-solution</span> input.json solution.json</code>
             </div>
-            <button class="copy-btn" data-copy="./json2pdf --init-solution input.json solution.json" type="button">copy</button>
+            <button class="copy-btn" data-copy="./qpaper-cli --init-solution input.json solution.json" type="button">copy</button>
           </div>
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Solution PDF</span>
-              <code class="cmd-code"><span class="t-prompt">$</span> ./json2pdf input.json solution.pdf <span class="t-flag">-s</span> solution.json</code>
+              <code class="cmd-code"><span class="t-prompt">$</span> ./qpaper-cli input.json solution.pdf <span class="t-flag">-s</span> solution.json</code>
             </div>
-            <button class="copy-btn" data-copy="./json2pdf input.json solution.pdf -s solution.json" type="button">copy</button>
+            <button class="copy-btn" data-copy="./qpaper-cli input.json solution.pdf -s solution.json" type="button">copy</button>
           </div>
         </div>
 
@@ -668,30 +668,30 @@
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Question paper</span>
-              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\json2pdfwin input.json output.pdf</code>
+              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin input.json output.pdf</code>
             </div>
-            <button class="copy-btn" data-copy=".\json2pdfwin input.json output.pdf" type="button">copy</button>
+            <button class="copy-btn" data-copy=".\qpaper-cliwin input.json output.pdf" type="button">copy</button>
           </div>
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Blank template</span>
-              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\json2pdfwin <span class="t-flag">--init-solution</span> input.json solution.json</code>
+              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin <span class="t-flag">--init-solution</span> input.json solution.json</code>
             </div>
-            <button class="copy-btn" data-copy=".\json2pdfwin --init-solution input.json solution.json" type="button">copy</button>
+            <button class="copy-btn" data-copy=".\qpaper-cliwin --init-solution input.json solution.json" type="button">copy</button>
           </div>
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Solution PDF</span>
-              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\json2pdfwin input.json solution.pdf <span class="t-flag">-s</span> solution.json</code>
+              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin input.json solution.pdf <span class="t-flag">-s</span> solution.json</code>
             </div>
-            <button class="copy-btn" data-copy=".\json2pdfwin input.json solution.pdf -s solution.json" type="button">copy</button>
+            <button class="copy-btn" data-copy=".\qpaper-cliwin input.json solution.pdf -s solution.json" type="button">copy</button>
           </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>json2pdf · single-binary Rust PDF generator</span>
+      <span>qpaper-cli · single-binary Rust PDF generator</span>
       <span>built on printpdf</span>
     </footer>
   </main>
