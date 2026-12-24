@@ -11,7 +11,7 @@ Any AI agent can generate exam papers and answer keys in 3 steps:
 1. **Generate `input.json`** with page geometry, headers, sections, and questions (`mcq`, `short`, `long`).
 2. **Generate `output.pdf`**:
    - Linux: `./qpaper-cli input.json output.pdf`
-   - Windows: `.\qpaper-cliwin input.json output.pdf`
+   - Windows: `.\qpaper-cliwin.exe input.json output.pdf`
 3. **(Optional) Generate `solution.pdf`**:
    - Scaffold template: `./qpaper-cli --init-solution input.json solution.json` (or `.md`)
    - Populate MCQ `answer` and subjective `markdown` fields.
@@ -24,9 +24,9 @@ Any AI agent can generate exam papers and answer keys in 3 steps:
 | Action | Linux | Windows |
 | --- | --- | --- |
 | Make binary executable | `chmod +x qpaper-cli` | *(not required)* |
-| Generate Question Paper | `./qpaper-cli input.json output.pdf` | `.\qpaper-cliwin input.json output.pdf` |
-| Scaffold Blank Solution (`.json` or `.md`) | `./qpaper-cli --init-solution input.json solution.json` | `.\qpaper-cliwin --init-solution input.json solution.json` |
-| Generate Solution Key PDF | `./qpaper-cli input.json solution.pdf -s solution.json` | `.\qpaper-cliwin input.json solution.pdf -s solution.json` |
+| Generate Question Paper | `./qpaper-cli input.json output.pdf` | `.\qpaper-cliwin.exe input.json output.pdf` |
+| Scaffold Blank Solution (`.json` or `.md`) | `./qpaper-cli --init-solution input.json solution.json` | `.\qpaper-cliwin.exe --init-solution input.json solution.json` |
+| Generate Solution Key PDF | `./qpaper-cli input.json solution.pdf -s solution.json` | `.\qpaper-cliwin.exe input.json solution.pdf -s solution.json` |
 
 - Default input path (if omitted): `input.json`
 - Default output path (if omitted): `output.pdf` (or `solution.pdf` when `-s` / `--solution` is passed)

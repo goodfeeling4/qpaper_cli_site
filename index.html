@@ -726,14 +726,14 @@
               <span class="dl-meta">qpaper-cli</span>
             </a>
 
-            <a class="dl-btn dl-secondary" href="./qpaper-cliwin" download="qpaper-cliwin">
+            <a class="dl-btn dl-secondary" href="./qpaper-cliwin.exe" download="qpaper-cliwin.exe">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               <span>Download Windows</span>
-              <span class="dl-meta">qpaper-cliwin</span>
+              <span class="dl-meta">qpaper-cliwin.exe</span>
             </a>
           </div>
         </div>
@@ -889,23 +889,23 @@
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Question paper</span>
-              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin input.json output.pdf</code>
+              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin.exe input.json output.pdf</code>
             </div>
-            <button class="copy-btn" data-copy=".\qpaper-cliwin input.json output.pdf" type="button">copy</button>
+            <button class="copy-btn" data-copy=".\qpaper-cliwin.exe input.json output.pdf" type="button">copy</button>
           </div>
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Blank template</span>
-              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin <span class="t-flag">--init-solution</span> input.json solution.json</code>
+              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin.exe <span class="t-flag">--init-solution</span> input.json solution.json</code>
             </div>
-            <button class="copy-btn" data-copy=".\qpaper-cliwin --init-solution input.json solution.json" type="button">copy</button>
+            <button class="copy-btn" data-copy=".\qpaper-cliwin.exe --init-solution input.json solution.json" type="button">copy</button>
           </div>
           <div class="cmd-row">
             <div class="cmd-left">
               <span class="cmd-label">Solution PDF</span>
-              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin input.json solution.pdf <span class="t-flag">-s</span> solution.json</code>
+              <code class="cmd-code"><span class="t-prompt">&gt;</span> .\qpaper-cliwin.exe input.json solution.pdf <span class="t-flag">-s</span> solution.json</code>
             </div>
-            <button class="copy-btn" data-copy=".\qpaper-cliwin input.json solution.pdf -s solution.json" type="button">copy</button>
+            <button class="copy-btn" data-copy=".\qpaper-cliwin.exe input.json solution.pdf -s solution.json" type="button">copy</button>
           </div>
         </div>
       </div>
@@ -932,7 +932,7 @@
       <h3>1. Agent Workflow</h3>
       <ol>
         <li>Generate <code class="inline">input.json</code> with page geometry, headers, sections, and questions (<code class="inline">mcq</code>, <code class="inline">short</code>, <code class="inline">long</code>).</li>
-        <li>Compile the question paper: <code class="inline">./qpaper-cli input.json output.pdf</code> (or <code class="inline">.\qpaper-cliwin input.json output.pdf</code> on Windows).</li>
+        <li>Compile the question paper: <code class="inline">./qpaper-cli input.json output.pdf</code> (or <code class="inline">.\qpaper-cliwin.exe input.json output.pdf</code> on Windows).</li>
         <li>Optionally scaffold a template with <code class="inline">--init-solution</code>, fill in <code class="inline">solution.json</code>, and render <code class="inline">-s solution.json</code>.</li>
       </ol>
     </div>
